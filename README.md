@@ -25,6 +25,8 @@ python3 print_pdf.py build/preview.html build/candidate.pdf
 | 修改经历或尝试排版 | `draft/…` 分支 | 可以逐行比较的文字和样式，预览放在 `build/` |
 | 留住一个候选方案 | `variant/…` 分支 | 当时的源文件与 `candidate.pdf`，以后可单独取回 |
 
+可以在本仓库的分支选择器里切到 `variant/field-notes`，打开 `candidate.pdf` 看同一份文字的另一种排版。返回 `main`，首页链接仍指向选定的示例。
+
 ### 改一处，先看差异
 
 从投递版开一个草稿分支。改文字就编辑 `sample.json`，调字号或页边距就编辑 `styles.css`。每做完一项能说清楚的修改，留一次提交。
