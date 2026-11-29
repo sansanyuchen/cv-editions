@@ -4,6 +4,22 @@
 
 [查看一页 A4 示例](selected.pdf) · [查看示例文字](sample.json) · [MIT 许可证](LICENSE)
 
+## 作为 Codex Skill 安装
+
+这个仓库的根目录就是 [`cv-editions` Skill](SKILL.md)。安装一次会带上三套可编辑版式、虚构样例、PDF 预览和导出脚本。
+
+复制当前公开模板仓库的网址，在 Codex 中发送以下消息，把括号里的内容替换为刚复制的网址。
+
+> 使用 $skill-installer 从（模板仓库网址）安装 main 分支的根目录 Skill。路径用 `.`，安装名用 `cv-editions`，使用 download 方式。
+
+重新打开 Codex 会话后，可以这样直接调用：
+
+> $cv-editions 用同一份虚构数据导出通栏浅蓝、右侧联系卡、瑞士红线三份 PDF，让我选一套。
+
+> $cv-editions 把我的简历试排成右侧联系卡，在备选分支保存，当前投递版继续用原来的。
+
+如果使用安装脚本，参数为 `--url <模板仓库网址> --ref main --path . --name cv-editions --method download`。个人简历的修改在自己的工作区完成。
+
 ## 选一套两页版式
 
 三份 PDF 使用同一份虚构的图书馆履历，便于直接比较信息栏、正文和分页。点击下表查看完整 PDF。
