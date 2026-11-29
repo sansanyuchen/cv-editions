@@ -1,0 +1,117 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm 18mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: #272b2b;
+  font: 10.5pt/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+.identity {
+  margin-bottom: 6mm;
+  padding-bottom: 4mm;
+  border-bottom: 1pt solid #535c5a;
+}
+
+h1 {
+  font-size: 26pt;
+  line-height: 1.15;
+  font-weight: 650;
+}
+
+.headline {
+  margin-top: 1.2mm;
+  font-size: 12pt;
+}
+
+.contacts {
+  margin-top: 2mm;
+  padding: 0;
+  list-style: none;
+  color: #4c5553;
+  font-size: 9.5pt;
+}
+
+.contacts li {
+  display: inline;
+  margin-inline-end: 4mm;
+}
+
+section + section {
+  margin-top: 6mm;
+}
+
+h2 {
+  margin-bottom: 2.5mm;
+  padding-bottom: 1mm;
+  border-bottom: .5pt solid #b5bcb9;
+  color: #414c49;
+  font-size: 14pt;
+  line-height: 1.25;
+}
+
+.entry + .entry {
+  margin-top: 3.5mm;
+}
+
+h3 {
+  font-size: 11.5pt;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.meta {
+  margin-top: .4mm;
+  color: #505755;
+  font-size: 9.5pt;
+}
+
+.bullets {
+  margin-top: 1.2mm;
+  padding-inline-start: 1.4em;
+}
+
+.bullets li + li {
+  margin-top: .7mm;
+}
+
+@media screen {
+  html {
+    background: #eceded;
+  }
+
+  body {
+    max-width: 210mm;
+    margin: min(3vw, 9mm) auto;
+    padding: clamp(16px, 6vw, 17mm);
+  }
+}
+
+@media print {
+  h1, h2, h3, .entry-head {
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+  }
+
+  h1, h2, .entry-head:not(:last-child) {
+    page-break-after: avoid;
+    break-after: avoid-page;
+  }
+
+  p, li {
+    orphans: 2;
+    widows: 2;
+  }
+}
