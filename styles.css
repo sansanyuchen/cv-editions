@@ -115,3 +115,35 @@ h3 {
     widows: 2;
   }
 }
+
+/* A margin-led layout for short entries and narrow metadata. */
+@media screen, print {
+  body { color: #252823; }
+  .identity {
+    border: 0;
+    border-inline-start: 3pt solid #566353;
+    padding: 0 0 0 5mm;
+    margin-bottom: 11mm;
+  }
+  h1 { font-size: 28pt; }
+  section {
+    position: relative;
+    padding-inline-start: 34mm;
+    border-top: .6pt solid #969f94;
+    padding-top: 3mm;
+  }
+  section h2 {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 30mm;
+    border: 0;
+    font-size: 11pt;
+    color: #4d5b4a;
+  }
+  section + section { margin-top: 7mm; }
+  .entry + .entry { margin-top: 4mm; }
+}
+@media screen and (max-width: 600px) {
+  section { padding-inline-start: 0; }
+  section h2 { position: static; width: auto; }
+}
