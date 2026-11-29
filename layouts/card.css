@@ -1,0 +1,241 @@
+.sheet {
+  --text: #232b31;
+  --ink: #263f50;
+  --muted: #4d6370;
+  --hairline: #9cabb4;
+  color: var(--text);
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+.sheet .identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8mm;
+  margin-bottom: 4.7mm;
+}
+
+.sheet .identity h1 {
+  color: #192d38;
+  font-size: 29pt;
+  font-weight: 650;
+  letter-spacing: .035em;
+  line-height: 1.14;
+}
+
+.sheet .contacts {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 1.2mm 3.8mm;
+  max-width: 105mm;
+  margin: 0;
+  padding: 2.25mm 3.25mm;
+  border-radius: 1.1mm;
+  background: #edf4f8;
+  color: var(--ink);
+  font-size: 9.8pt;
+  line-height: 1.32;
+  list-style: none;
+}
+
+.sheet .contacts li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6mm;
+  min-width: 0;
+}
+
+.sheet .contacts li:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.sheet .contacts .label {
+  flex: none;
+  color: var(--muted);
+  font-size: .91em;
+}
+
+.sheet .contacts .value,
+.sheet .entry-head .heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sheet .columns {
+  display: block;
+}
+
+.sheet .block + .block {
+  margin-top: 3.7mm;
+}
+
+.sheet .block > h2 {
+  margin: 0 0 2mm;
+  padding-bottom: 1.05mm;
+  border-bottom: .7pt solid var(--hairline);
+  color: var(--ink);
+  font-size: 14.25pt;
+  font-weight: 650;
+  letter-spacing: .025em;
+  line-height: 1.22;
+}
+
+.sheet .education .entries {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 2mm 6.6mm;
+}
+
+.sheet .entry + .entry {
+  margin-top: 2.3mm;
+}
+
+.sheet .education .entry + .entry {
+  margin-top: 0;
+}
+
+.sheet .entry-head {
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.sheet .education .entry-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25mm;
+}
+
+.sheet .heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3mm 2.15mm;
+}
+
+.sheet .heading h3 {
+  color: #1d303b;
+  font-size: 11.65pt;
+  font-weight: 675;
+  line-height: 1.24;
+}
+
+.sheet .education .heading h3 {
+  font-size: 10.6pt;
+}
+
+.sheet .role,
+.sheet .period {
+  color: var(--muted);
+  font-size: 9.1pt;
+}
+
+.sheet .period {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet .subheading {
+  margin-top: .65mm;
+  color: #354f61;
+  font-size: 9.75pt;
+  font-weight: 575;
+}
+
+.sheet .details {
+  margin: .68mm 0 0;
+  padding-inline-start: 1.12em;
+}
+
+.sheet .details li + li {
+  margin-top: .5mm;
+}
+
+.sheet .details li::marker {
+  color: #596f7d;
+  font-size: .7em;
+}
+
+.sheet .projects {
+  font-size: 10.3pt;
+  line-height: 1.5;
+}
+
+.sheet .projects .heading h3 {
+  font-size: 12.65pt;
+  line-height: 1.22;
+}
+
+.sheet .projects .entry + .entry {
+  margin-top: 3.7mm;
+  padding-top: 2.65mm;
+  border-top: .45pt solid #d3dce2;
+}
+
+.sheet .support {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 4mm 7.5mm;
+  align-items: start;
+  margin-top: 5.3mm;
+}
+
+.sheet .support .block + .block {
+  margin-top: 0;
+}
+
+.sheet .support .block > h2 {
+  font-size: 13.1pt;
+}
+
+.sheet .support .heading h3 {
+  font-size: 10.15pt;
+}
+
+@media screen and (max-width: 640px) {
+  .sheet .identity {
+    grid-template-columns: 1fr;
+    row-gap: 2.3mm;
+  }
+
+  .sheet .identity h1 {
+    font-size: 24pt;
+  }
+
+  .sheet .contacts {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .sheet .education .entries,
+  .sheet .support {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3mm;
+  }
+
+  .sheet .entry-head {
+    flex-wrap: wrap;
+    gap: .45mm 2mm;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .sheet .contacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet .contacts li:nth-child(2) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media print {
+  .sheet .contacts {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
