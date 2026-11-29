@@ -4,6 +4,27 @@
 
 [查看一页 A4 示例](selected.pdf) · [查看示例文字](sample.json) · [MIT 许可证](LICENSE)
 
+## 选一套两页版式
+
+三份 PDF 使用同一份虚构的图书馆履历，便于直接比较信息栏、正文和分页。点击下表查看完整 PDF。
+
+![三款简历首页的页眉与正文对照](layouts/preview.png)
+
+| 版式 | 版面特点 | 完整预览 |
+| --- | --- | --- |
+| 通栏浅蓝 | 姓名下方是整行联系方式，单栏阅读，经历栏用蓝色竖线分组 | [查看 PDF](layouts/ribbon.pdf) |
+| 右侧联系卡 | 姓名在左、浅蓝联系卡在右，培训经历并排，第二页底部双栏 | [查看 PDF](layouts/card.pdf) |
+| 瑞士红线 | 宽主栏配窄侧栏，章节线与日期使用红色 | [查看 PDF](layouts/swiss.pdf) |
+
+复制到自己的私有仓库后，改 [两页示例数据](layouts/library.json)，选一个版式生成预览。下方的 `ribbon` 可以换成 `card` 或 `swiss`。
+
+```sh
+python3 layouts/build.py --layout ribbon --source layouts/library.json --out build/preview.html
+python3 print_pdf.py build/preview.html build/candidate.pdf
+```
+
+看过生成的 PDF 后，可按下文的选定步骤将它保存为投递版。采用两页版式时，在草稿分支上用 `git add layouts/library.json layouts/ribbon.css selected.pdf` 将数据、版式和选定的 PDF 一起提交。选其他版式时把 CSS 文件名换成对应的名字。
+
 ## 从虚构示例开始
 
 示例写的是社区图书馆的借阅与编目工作。准备写入自己的经历时，先在 GitHub 点 **Use this template → Create a new repository**，选择 **Private**。也可以下载源码，在本地建立自己的 Git 仓库。
